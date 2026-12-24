@@ -1,0 +1,47 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div class="modal">
+    <h2 class="modal-title">New task</h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label>Title</label>
+        <input type="text" [(ngModel)]="title" name="title" placeholder="What do you need to do?" required />
+      </div>
+
+      <div class="form-field">
+        <label>Description (optional)</label>
+        <input type="text" [(ngModel)]="description" name="description" placeholder="Add more details" />
+      </div>
+
+      <div class="form-field">
+        <label>Type</label>
+        <div class="btn-row">
+          <button type="button" class="option-btn" [class.selected]="type === 0" (click)="type = 0">One-shot</button>
+          <button type="button" class="option-btn" [class.selected]="type === 1" (click)="type = 1">Daily</button>
+        </div>
+      </div>
+
+      @if (type === 0) {
+        <div class="form-field">
+          <label>Difficulty</label>
+          <div class="btn-row">
+            <button type="button" class="option-btn" [class.selected]="difficulty === 0" (click)="difficulty = 0">Easy</button>
+            <button type="button" class="option-btn" [class.selected]="difficulty === 1" (click)="difficulty = 1">Medium</button>
+            <button type="button" class="option-btn" [class.selected]="difficulty === 2" (click)="difficulty = 2">Hard</button>
+          </div>
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <p class="error-message">{{ errorMessage() }}</p>
+      }
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="close.emit()">Cancel</button>
+        <button type="submit" class="btn-create" [disabled]="isLoading()">
+          {{ isLoading() ? 'Creating...' : 'Create task' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

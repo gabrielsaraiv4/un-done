@@ -1,0 +1,76 @@
+<div class="home-container">
+  @if (userState.profile(); as p) {
+    <div class="home-hero">
+      <div class="hero-text">
+        <span class="greeting">Good morning, <strong>{{ p.username }}</strong>!</span>
+      </div>
+      <button class="btn-new-task" (click)="showModal.set(true)">
+        <i class="ph-fill ph-plus"></i>
+        Add new task
+      </button>
+    </div>
+
+    <div class="xp-bar-container">
+      <div class="xp-info">
+        <span class="xp-level">Lvl. {{ p.level }}</span>
+        <span class="xp-value">{{ p.currentXp }}/{{ p.xpToNextLevel }} XP</span>
+      </div>
+      <div class="xp-bar">
+        <div class="xp-fill" [style.width.%]="(p.currentXp / p.xpToNextLevel) * 100"></div>
+      </div>
+    </div>
+  }
+
+  <div class="tasks-section">
+    @if (dailyTasks.length > 0) {
+      <h2 class="section-title">Daily</h2>
+      <div class="task-list">
+        @for (task of dailyTasks; track task.id) {
+          <div class="task-card">
+            <input type="checkbox" class="task-check" (change)="completeTask(task.id)" />
+            <div class="task-body">
+              <span class="task-title">{{ task.title }}</span>
+              <span class="task-meta">Daily</span>
+            </div>
+            <button class="task-menu"><i class="ph ph-dots-three-vertical"></i></button>
+          </div>
+        }
+      </div>
+    }
+
+    @if (oneShotTasks.length > 0) {
+      <h2 class="section-title">One-shot</h2>
+      <div class="task-list">
+        @for (task of oneShotTasks; track task.id) {
+          <div class="task-card" [class.hard]="task.difficulty === 2" [class.medium]="task.difficulty === 1" [class.easy]="task.difficulty === 0">
+            <input type="checkbox" class="task-check" (change)="completeTask(task.id)" />
+            <div class="task-body">
+              <span class="task-title">{{ task.title }}</span>
+              <span class="task-meta">One-shot</span>
+            </div>
+            <button class="task-menu"><i class="ph ph-dots-three-vertical"></i></button>
+          </div>
+        }
+      </div>
+    }
+
+    @if (completedTasks.length > 0) {
+      <h2 class="section-title">Completed</h2>
+      <div class="task-list">
+        @for (task of completedTasks; track task.id) {
+          <div class="task-card completed">
+            <input type="checkbox" class="task-check" checked disabled />
+            <div class="task-body">
+              <span class="task-title done">{{ task.title }}</span>
+              <span class="task-meta">Completed</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+@if (showModal()) {
+  <app-create-task-modal (close)="showModal.set(false)" (created)="onTaskCreated()" />
+}
