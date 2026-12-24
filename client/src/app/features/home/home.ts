@@ -1,18 +1,19 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TaskService } from '../../core/services/task/task';
 import { UserStateService } from '../../core/services/user-state/user-state';
 import { TaskResponse } from '../../shared/models/task.model';
-import { signal } from '@angular/core';
+import { CreateTaskModal } from './create-task-modal/create-task-modal';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule],
+  imports: [CommonModule, CreateTaskModal],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
 export class Home implements OnInit {
   tasks = signal<TaskResponse[]>([]);
+  showModal = signal(false);
 
   constructor(
     private taskService: TaskService,
@@ -46,5 +47,9 @@ export class Home implements OnInit {
       this.loadTasks();
       this.userState.refreshProfile();
     });
+  }
+
+  onTaskCreated(): void {
+    this.loadTasks();
   }
 }
