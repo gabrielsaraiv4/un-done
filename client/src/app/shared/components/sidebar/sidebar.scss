@@ -14,21 +14,23 @@
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 3px;
+  gap: 1px;
 
-  .logo-un {
-    font-family: 'Sora', sans-serif;
-    font-size: 26px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.75);
-  }
-
+  .logo-un,
   .logo-done {
     font-family: 'Sora', sans-serif;
     font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .logo-un {
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .logo-done {
     font-weight: 700;
     color: #ffffff;
-    letter-spacing: -0.5px;
   }
 }
 
